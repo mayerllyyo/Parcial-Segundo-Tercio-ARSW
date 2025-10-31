@@ -1,6 +1,6 @@
 package edu.eci.arsw.myrestaurant.services;
 
-public class OrderServicesException extends Exception {
+public class  OrderServicesException extends Exception {
 
 	public OrderServicesException(String message, Throwable cause) {
 		super(message, cause);

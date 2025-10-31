@@ -1,6 +1,5 @@
 package edu.eci.arsw.myrestaurant.services;
 
-
 import edu.eci.arsw.myrestaurant.model.Order;
 import edu.eci.arsw.myrestaurant.model.RestaurantProduct;
 import edu.eci.arsw.myrestaurant.beans.BillCalculator;
@@ -8,12 +7,16 @@ import edu.eci.arsw.myrestaurant.model.ProductType;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
 
-
+@Service
 public class RestaurantOrderServicesStub implements RestaurantOrderServices {
 
-    
-    BillCalculator calc = null;
+    @Autowired
+    @Qualifier("BasicBillCalculator")
+    private BillCalculator calc;
 
     public RestaurantOrderServicesStub() {
     }
@@ -58,7 +61,6 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
         } else {
             tableOrders.put(o.getTableNumber(), o);
         }
-
     }
 
     @Override
@@ -68,7 +70,6 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
         } else {
             tableOrders.remove(tableNumber);
         }
-
     }
 
     @Override
@@ -81,13 +82,12 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
     }
 
     private static final Map<String, RestaurantProduct> productsMap;
-
     private static final Map<Integer, Order> tableOrders;
-    
 
     static {
         productsMap = new ConcurrentHashMap<>();
-        tableOrders = new ConcurrentHashMap<>();        
+        tableOrders = new ConcurrentHashMap<>();
+
         productsMap.put("PIZZA", new RestaurantProduct("PIZZA", 10000, ProductType.DISH));
         productsMap.put("HOTDOG", new RestaurantProduct("HOTDOG", 3000, ProductType.DISH));
         productsMap.put("COKE", new RestaurantProduct("COKE", 1300, ProductType.DRINK));
@@ -98,14 +98,11 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
         o.addDish("PIZZA", 3);
         o.addDish("HOTDOG", 1);
         o.addDish("COKE", 4);
-
         tableOrders.put(1, o);
 
         Order o2 = new Order(3);
         o2.addDish("HAMBURGER", 2);
         o2.addDish("COKE", 2);
-
         tableOrders.put(3, o2);
     }
-
 }
